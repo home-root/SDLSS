@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <AssemblyName>StellarDriveDLSS</AssemblyName>
+    <Version>0.8.9</Version>
+    <AssemblyVersion>0.8.9.0</AssemblyVersion>
+    <FileVersion>0.8.9.0</FileVersion>
+    <RootNamespace>StellarDriveDLSS</RootNamespace>
+    <GameDir Condition="'$(GameDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\StellarDrive Demo</GameDir>
+    <UnityRefDir Condition="'$(UnityRefDir)' == ''">$(MSBuildProjectDirectory)\References</UnityRefDir>
+    <NativeDir Condition="'$(NativeDir)' == ''">$(MSBuildProjectDirectory)\_deps\native</NativeDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="MelonLoader"><HintPath>$(MelonDir)\MelonLoader.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(MelonDir)\0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="netstandard"><HintPath>$(MSBuildSDKsPath)/../ref/netstandard.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(UnityRefDir)\UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.IMGUIModule"><HintPath>$(UnityRefDir)\UnityEngine.IMGUIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UIModule"><HintPath>$(UnityRefDir)\UnityEngine.UIModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.TextRenderingModule"><HintPath>$(UnityRefDir)\UnityEngine.TextRenderingModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.NVIDIAModule"><HintPath>$(UnityRefDir)\UnityEngine.NVIDIAModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.InputSystem"><HintPath>$(UnityRefDir)\Unity.InputSystem.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.InputLegacyModule"><HintPath>$(UnityRefDir)\UnityEngine.InputLegacyModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.RenderPipelines.Core.Runtime"><HintPath>$(UnityRefDir)\Unity.RenderPipelines.Core.Runtime.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.RenderPipelines.Core.Runtime.Shared"><HintPath>$(UnityRefDir)\Unity.RenderPipelines.Core.Runtime.Shared.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Unity.RenderPipelines.Universal.Runtime"><HintPath>$(UnityRefDir)\Unity.RenderPipelines.Universal.Runtime.dll</HintPath><Private>false</Private></Reference>
+    <EmbeddedResource Include="$(NativeDir)\NVUnityPlugin.dll" LogicalName="StellarDriveDLSS.Native.NVUnityPlugin.dll" />
+    <EmbeddedResource Include="$(NativeDir)\nvngx_dlss.dll" LogicalName="StellarDriveDLSS.Native.nvngx_dlss.dll" />
+  </ItemGroup>
+  <Target Name="ValidateReferences" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(MelonDir)\MelonLoader.dll')" Text="MelonLoader.dll not found: $(MelonDir)\MelonLoader.dll" />
+    <Error Condition="!Exists('$(MelonDir)\0Harmony.dll')" Text="0Harmony.dll not found: $(MelonDir)\0Harmony.dll" />
+    <Error Condition="!Exists('$(UnityRefDir)\UnityEngine.NVIDIAModule.dll')" Text="UnityEngine.NVIDIAModule.dll missing from References." />
+    <Error Condition="!Exists('$(UnityRefDir)\Unity.RenderPipelines.Universal.Runtime.dll')" Text="Unity URP reference assembly missing from References." />
+    <Error Condition="!Exists('$(UnityRefDir)\Unity.RenderPipelines.Core.Runtime.dll')" Text="Unity RenderGraph reference assembly missing from References." />
+    <Error Condition="!Exists('$(NativeDir)\NVUnityPlugin.dll')" Text="NVUnityPlugin.dll is missing from the native package." />
+    <Error Condition="!Exists('$(NativeDir)\nvngx_dlss.dll')" Text="nvngx_dlss.dll is missing from the native package." />
+  </Target>
+  <Target Name="InstallMod" AfterTargets="Build">
+    <MakeDir Directories="$(GameDir)\Mods" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(GameDir)\Mods" />
+  </Target>
+</Project>
