@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Collections;
 using System.IO;
 using System.Reflection.Emit;
@@ -22,11 +22,6 @@ using UnityEngine;
 
 namespace StellarDriveDLSS
 {
-    // -----------------------------------------------------------------------------
-
-    // AdvancedRendering.cs
-
-    // -----------------------------------------------------------------------------
 
     internal static class AdvancedRendering
     {
@@ -167,11 +162,6 @@ namespace StellarDriveDLSS
         }
     }
 
-    // -----------------------------------------------------------------------------
-
-    // DLSSController.cs
-
-    // -----------------------------------------------------------------------------
     public sealed class DLSSController : MonoBehaviour
     {
         private static readonly FieldInfo RendererFeaturesField = typeof(ScriptableRenderer).GetField("m_RendererFeatures", BindingFlags.Instance | BindingFlags.NonPublic);
@@ -758,12 +748,6 @@ namespace StellarDriveDLSS
         }
     }
 
-    // -----------------------------------------------------------------------------
-
-    // DLSSMenu.cs
-
-    // -----------------------------------------------------------------------------
-
     internal static class DLSSMenu
     {
         private const int WindowId = 0x53444C;
@@ -896,11 +880,6 @@ namespace StellarDriveDLSS
         }
     }
 
-    // -----------------------------------------------------------------------------
-
-    // DLSSRendererFeature.cs
-
-    // -----------------------------------------------------------------------------
     public sealed class DLSSRendererFeature : ScriptableRendererFeature
     {
         private static readonly PropertyInfo UniversalCameraDataProperty = typeof(CameraData).GetProperty("universalCameraData", BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic);
@@ -1344,12 +1323,6 @@ namespace StellarDriveDLSS
         }
     }
 
-    // -----------------------------------------------------------------------------
-
-    // FarDepthFix.cs
-
-    // -----------------------------------------------------------------------------
-
     internal static class FarDepthFix
     {
         private const string TypeFullName = "Rendering.Features.FarDepthTextureHandler";
@@ -1491,12 +1464,6 @@ namespace StellarDriveDLSS
         }
     }
 
-    // -----------------------------------------------------------------------------
-
-    // GraphicsOverhaul.cs
-
-    // -----------------------------------------------------------------------------
-
     internal static class GraphicsOverhaul
     {
         private static GameObject _host;
@@ -1582,12 +1549,6 @@ namespace StellarDriveDLSS
             if (_volume != null) _volume.weight = _enabled ? 1f : 0f;
         }
     }
-
-    // -----------------------------------------------------------------------------
-
-    // GraphicsTier.cs
-
-    // -----------------------------------------------------------------------------
 
     internal static class GraphicsTier
     {
@@ -1720,12 +1681,6 @@ namespace StellarDriveDLSS
         }
     }
 
-    // -----------------------------------------------------------------------------
-
-    // NativeRuntime.cs
-
-    // -----------------------------------------------------------------------------
-
     internal static class NativeRuntime
     {
         private static bool _ready;
@@ -1780,12 +1735,6 @@ namespace StellarDriveDLSS
             }
         }
     }
-
-    // -----------------------------------------------------------------------------
-
-    // PlanetRenderingOverhaul.cs
-
-    // -----------------------------------------------------------------------------
 
     internal static class PlanetRenderingOverhaul
     {
@@ -2097,11 +2046,6 @@ namespace StellarDriveDLSS
         }
     }
 
-    // -----------------------------------------------------------------------------
-
-    // Plugin.cs
-
-    // -----------------------------------------------------------------------------
     public sealed class Plugin : MelonMod
     {
         internal static Plugin Instance;
@@ -2166,12 +2110,6 @@ namespace StellarDriveDLSS
             DLSSMenu.Draw(_controller);
         }
     }
-
-    // -----------------------------------------------------------------------------
-
-    // QualityBoost.cs
-
-    // -----------------------------------------------------------------------------
 
     internal static class QualityBoost
     {
@@ -2290,12 +2228,6 @@ namespace StellarDriveDLSS
             Plugin.SetStatus("QUALITY BOOST APPLIED", BoostState);
         }
     }
-
-    // -----------------------------------------------------------------------------
-
-    // ShaderPack.cs
-
-    // -----------------------------------------------------------------------------
 
     internal static class ShaderPack
     {
@@ -2433,12 +2365,6 @@ namespace StellarDriveDLSS
             return null;
         }
     }
-
-    // -----------------------------------------------------------------------------
-
-    // VisualThemes.cs
-
-    // -----------------------------------------------------------------------------
 
     internal static class VisualThemes
     {
